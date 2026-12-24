@@ -78,7 +78,7 @@ export const en: Copy = {
     note: "The year I started using each one at work.",
     since: (year) => `Since ${year}`,
     otherTitle: "Also",
-    other: [["Data and forms", "Zustand, Redux, TanStack Query, React Hook Form, Zod"], ["Testing and quality", "Vitest, Testing Library, ESLint, GitHub Actions"], ["Planning and design", "Requirements, WBS, Figma, JIRA, Claude Code"], ["Certificates", "TOEIC 925, Microsoft Technology Associate (JavaScript, HTML/CSS, HTML5)"]],
+    other: [["Data and forms", "Zustand, Redux, TanStack Query, React Hook Form, Zod"], ["Testing and quality", "Vitest, Testing Library, ESLint, GitHub Actions"], ["Planning and design", "Requirements, WBS, Figma, JIRA"], ["Certificates", "TOEIC 925, Microsoft Technology Associate (JavaScript, HTML/CSS, HTML5)"]],
   },
   docs: {
     title: "CV and skill sheet",

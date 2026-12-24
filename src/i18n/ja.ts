@@ -77,7 +77,7 @@ export const ja = {
     note: "業務で使い始めた年です。",
     since: (year: number) => `${year}年から`,
     otherTitle: "そのほか",
-    other: [["データとフォーム", "Zustand、Redux、TanStack Query、React Hook Form、Zod"], ["テストと品質", "Vitest、Testing Library、ESLint、GitHub Actions"], ["設計と進行", "要件定義、WBS、Figma、JIRA、Claude Code"], ["資格", "TOEIC 925点、Microsoft Technology Associate（JavaScript、HTML／CSS、HTML5）"]],
+    other: [["データとフォーム", "Zustand、Redux、TanStack Query、React Hook Form、Zod"], ["テストと品質", "Vitest、Testing Library、ESLint、GitHub Actions"], ["設計と進行", "要件定義、WBS、Figma、JIRA"], ["資格", "TOEIC 925点、Microsoft Technology Associate（JavaScript、HTML／CSS、HTML5）"]],
   },
   docs: {
     title: "職務経歴書とスキルシート",
