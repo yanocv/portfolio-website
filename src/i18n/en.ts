@@ -11,7 +11,7 @@ export const en: Copy = {
     text: "I build business systems with React, Next.js and TypeScript, from requirements and design through to release and support.",
     contact: "Contact me",
     work: "See my work",
-    photo: "Hayato Yano in a white shirt and black tie, holding out one hand",
+    photo: "Hayato Yano in a dark three-piece suit, holding out one hand",
   },
   numbers: [
     { n: "2022", unit: "", label: "started in frontend development" },
