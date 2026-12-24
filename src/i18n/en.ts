@@ -86,7 +86,6 @@ export const en: Copy = {
     certsTitle: "Certificates",
     certs: [
       "TOEIC Listening & Reading, 925",
-      "Japanese-Language Proficiency Test (JLPT) N3",
       "Microsoft Technology Associate: Introduction to Programming Using JavaScript",
       "Microsoft Technology Associate: Introduction to Programming Using HTML and CSS",
       "Microsoft Technology Associate: HTML5 Application Development Fundamentals",

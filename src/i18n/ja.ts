@@ -85,7 +85,6 @@ export const ja = {
     certsTitle: "資格",
     certs: [
       "TOEIC Listening & Reading 925点",
-      "日本語能力試験（JLPT）N3",
       "Microsoft Technology Associate：Introduction to Programming Using JavaScript",
       "Microsoft Technology Associate：Introduction to Programming Using HTML and CSS",
       "Microsoft Technology Associate：HTML5 Application Development Fundamentals",
