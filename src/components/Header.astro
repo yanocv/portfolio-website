@@ -1,0 +1,44 @@
+---
+import { Menu } from "lucide-react";
+import type { Copy } from "@/i18n/ja";
+import Logo from "./Logo.astro";
+interface Props { t: Copy }
+const { t } = Astro.props;
+const links = [["#work", t.nav.work], ["#personal", t.nav.personal], ["#skills", t.nav.skills], ["#contact", t.nav.contact]];
+const langs = [["ja", "/", "日本語"], ["en", "/en/", "EN"]] as const;
+---
+<header class="split sticky top-0 z-40">
+  <div class="wrap flex h-[68px] items-center">
+    <a href="#top" class="mr-auto flex items-center gap-2.5 text-[16px] font-bold whitespace-nowrap uppercase">
+      <Logo class="size-8 lg:size-9" />{t.hero.name}
+    </a>
+    <nav class="hidden gap-7 text-[14px] font-semibold uppercase lg:flex">
+      {links.map(([href, label]) => <a href={href} class="py-2 decoration-2 underline-offset-8 hover:underline">{label}</a>)}
+    </nav>
+    <nav aria-label={t.nav.language} class="flex text-[14px] font-semibold lg:ml-7">
+      {langs.map(([code, href, label]) => (
+        <a href={href} lang={code} hreflang={code} data-lang={code} aria-current={code === t.lang ? "true" : undefined}
+          class="grid h-9 place-items-center border border-ink px-2.5 lg:px-3 not-first:border-l-0 hover:bg-ink hover:text-white aria-[current]:bg-ink aria-[current]:text-white">{label}</a>
+      ))}
+    </nav>
+    <details id="menu" class="group ml-1 lg:hidden">
+      <summary aria-label={t.nav.menu} class="grid size-11 cursor-pointer list-none place-items-center [&::-webkit-details-marker]:hidden"><Menu className="size-7" /></summary>
+      <nav class="absolute inset-x-0 top-[68px] bg-tone px-5 pb-6">
+        {links.map(([href, label]) => <a href={href} class="block border-b border-ink py-4 text-[20px] font-semibold uppercase">{label}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  // The phone menu closes after a choice, on Escape, and on a tap outside it.
+  const menu = document.querySelector<HTMLDetailsElement>("#menu");
+  document.addEventListener("click", (e) => {
+    if (menu?.open && e.target instanceof Element && !e.target.closest("summary")) menu.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu?.open) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
+  });
+</script>

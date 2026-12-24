@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import type { Copy } from "@/i18n/ja";
+import photo from "@/assets/hayato.png";
+interface Props { t: Copy }
+const { t } = Astro.props;
+const h = t.hero;
+---
+<section id="top" class="split relative overflow-hidden">
+  <div class="wrap relative grid lg:h-[min(calc(100svh-68px),720px)] lg:min-h-[600px] lg:grid-cols-2">
+    <div class="relative z-10 py-9 lg:self-center lg:py-0">
+      <h1 class="h1">{h.name}</h1>
+      <p class="mt-[15px] text-[18px] leading-none md:text-[20px] lg:text-[22px]">{h.role}</p>
+      <p class="mt-6 max-w-[30rem] lg:max-w-[25.5rem]">{h.text}</p>
+      <div class="mt-8 flex">
+        <a href="#contact" class={buttonVariants()}>{h.contact}</a>
+        <a href="#work" class={cn(buttonVariants({ variant: "outline" }), "border-l-0")}>{h.work}</a>
+      </div>
+    </div>
+    <div class="relative -mx-5 h-[104vw] max-h-[560px] bg-tone md:-mx-10 lg:mx-0 lg:h-auto lg:max-h-none">
+      <div class="absolute top-[9%] right-[7%] bottom-[-12%] left-[24%] border-[14px] border-white lg:top-[8%] lg:right-0 lg:left-[23%] lg:border-[20px]" aria-hidden="true"></div>
+      <Image src={photo} alt={h.photo} widths={[480, 797]} sizes="(min-width: 1024px) 660px, 100vw" loading="eager" fetchpriority="high"
+        class="absolute top-[4%] left-1/2 w-[min(100%,560px)] max-w-none -translate-x-1/2 lg:top-[5.5%] lg:-left-[110px] lg:w-[660px] lg:translate-x-0" />
+    </div>
+  </div>
+</section>
+<section class="bg-ink text-white">
+  <dl class="wrap grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-4 lg:py-16">
+    {t.numbers.map((x) => (
+      <div class="flex flex-col-reverse justify-end">
+        <dt class="mt-4 text-[16px] leading-snug xl:text-[20px]">{x.label}</dt>
+        <dd class="text-[64px] leading-[0.8] font-light whitespace-nowrap md:text-[80px] xl:text-[100px]">{x.n}{x.unit && <span class="ml-1.5 text-[20px] md:text-[24px]">{x.unit}</span>}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

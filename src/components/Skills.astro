@@ -1,0 +1,40 @@
+---
+import { FileSpreadsheet, FileText } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import type { Copy } from "@/i18n/ja";
+interface Props { t: Copy }
+const { t } = Astro.props;
+const s = t.skills;
+const d = t.docs;
+// The year each one was first used at work, from the skill sheet. Bars start at that year and
+// run to the right edge, so nothing here goes out of date.
+const skills: [string, number][] = [["JavaScript", 2022], ["React", 2022], ["HTML / CSS", 2022], ["TypeScript", 2023], ["Next.js", 2024], ["Tailwind CSS", 2025], ["shadcn/ui", 2025], ["TanStack Table", 2025]];
+const start = (year: number) => ((year - 2022) / 4) * 100;
+---
+<section id="skills" class="py-16 md:py-28">
+  <div class="wrap">
+    <h2 class="h2">{s.title}</h2>
+    <p class="mt-4">{s.note}</p>
+    <ul class="mt-10 grid gap-x-16 gap-y-6 md:grid-cols-2">
+      {skills.map(([name, year]) => (
+        <li>
+          <p class="flex items-baseline justify-between"><span class="text-[20px] uppercase md:text-[22px] lg:text-[24px]">{name}</span><span>{s.since(year)}</span></p>
+          <div class="mt-1.5 h-3 bg-ash"><div class="h-full bg-ink" style={`margin-left:${start(year)}%`}></div></div>
+        </li>
+      ))}
+    </ul>
+    <dl class="mt-14 grid gap-x-16 gap-y-6 md:grid-cols-2">
+      {s.other.map(([k, v]) => <div><dt class="font-bold">{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </div>
+</section>
+<section id="documents" class="bg-mist py-14 md:py-20">
+  <div class="wrap grid items-center gap-7 lg:grid-cols-2 lg:gap-16">
+    <div><h2 class="h2">{d.title}</h2><p class="mt-3">{d.text}</p></div>
+    <div class="grid sm:grid-cols-2">
+      <a class={cn(buttonVariants(), "min-h-24 justify-start text-left [&_svg]:size-8")} href={d.cvFile[0]} download={d.cvFile[1]}><FileText /><span>{d.cv}<small class="block text-[14px] font-normal">PDF</small></span></a>
+      <a class={cn(buttonVariants({ variant: "outline" }), "min-h-24 justify-start text-left max-sm:border-t-0 sm:border-l-0 [&_svg]:size-8")} href={d.sheetFile[0]} download={d.sheetFile[1]}><FileSpreadsheet /><span>{d.sheet}<small class="block text-[14px] font-normal">Excel</small></span></a>
+    </div>
+  </div>
+</section>

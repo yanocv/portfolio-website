@@ -1,0 +1,24 @@
+---
+import { ArrowUpRight } from "lucide-react";
+import type { Copy } from "@/i18n/ja";
+import ContactForm from "./ContactForm";
+import Logo from "./Logo.astro";
+interface Props { t: Copy }
+const { t } = Astro.props;
+const links = [["LinkedIn", "https://www.linkedin.com/in/yanocv/"], ["GitHub", "https://github.com/yanocv"]];
+---
+<section id="contact" class="py-16 md:py-28">
+  <div class="wrap grid gap-10 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <h2 class="h2">{t.contact.title}</h2>
+      <p class="mt-5 max-w-[32rem]">{t.contact.text}</p>
+      <ul class="mt-8 max-w-[26rem] border-b border-ink">
+        {links.map(([label, href]) => <li class="border-t border-ink"><a href={href} target="_blank" rel="noopener" class="flex items-center justify-between py-4 hover:bg-tone">{label}<ArrowUpRight className="size-6" /></a></li>)}
+      </ul>
+    </div>
+    <ContactForm client:visible t={t.contact} lang={t.lang} />
+  </div>
+</section>
+<footer class="bg-ink text-white">
+  <div class="wrap flex items-center gap-3 py-8"><Logo class="size-8" /><p>© {t.hero.name}</p></div>
+</footer>
