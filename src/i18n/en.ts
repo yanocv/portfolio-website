@@ -98,6 +98,14 @@ export const en: Copy = {
     cvFile: ["/files/Hayato_Yano_CV_EN.pdf", "Hayato_Yano_CV_EN.pdf"],
     sheetFile: ["/files/Hayato_Yano_Skill_Sheet_EN.xlsx", "Hayato_Yano_Skill_Sheet_EN.xlsx"],
   },
+  passions: {
+    title: "Passions",
+    items: [
+      ["Football", "Real Madrid and FC Porto"],
+      ["Music", "Heavy metal, Metallica"],
+      ["Staying active", "Gym, kickboxing, boxing and futsal"],
+    ],
+  },
   contact: {
     title: "Let’s talk about work",
     text: "Full-time or freelance, in Japan or overseas. Write to me in English, Japanese or Portuguese.",

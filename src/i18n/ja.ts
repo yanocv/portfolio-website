@@ -97,6 +97,14 @@ export const ja = {
     cvFile: ["/files/Hayato_Yano_CV_JA.pdf", "矢野勇人_職務経歴書.pdf"],
     sheetFile: ["/files/Hayato_Yano_Skill_Sheet_JA.xlsx", "矢野勇人_スキルシート.xlsx"],
   },
+  passions: {
+    title: "好きなこと",
+    items: [
+      ["サッカー", "レアル・マドリード、FCポルト"],
+      ["音楽", "ヘヴィメタル、メタリカ"],
+      ["体を動かすこと", "ジム、キックボクシング、ボクシング、フットサル"],
+    ],
+  },
   contact: {
     title: "お仕事のご相談",
     text: "正社員、フリーランス、国内、海外を問わず、お気軽にご連絡ください。日本語、英語、ポルトガル語で対応します。",

@@ -3,6 +3,7 @@ import "@/styles/global.css";
 import Contact from "@/components/Contact.astro";
 import Header from "@/components/Header.astro";
 import Hero from "@/components/Hero.astro";
+import Passions from "@/components/Passions.astro";
 import Personal from "@/components/Personal.astro";
 import Skills from "@/components/Skills.astro";
 import Work from "@/components/Work.astro";
@@ -35,7 +36,7 @@ const here = url(t.lang === "ja" ? "/" : "/en/");
   </head>
   <body>
     <Header t={t} />
-    <main><Hero t={t} /><Work t={t} /><Personal t={t} /><Skills t={t} /></main>
+    <main><Hero t={t} /><Work t={t} /><Personal t={t} /><Skills t={t} /><Passions t={t} /></main>
     <Contact t={t} />
   </body>
 </html>
