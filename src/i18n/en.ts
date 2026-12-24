@@ -52,7 +52,7 @@ export const en: Copy = {
     ],
     othersTitle: "In-house systems",
     others: [
-      { when: "2026", title: "Engineer information system", text: "Led a team of three, covering planning, requirements, screen design in Figma, choice of technology and building the screens.", tech: "Next.js, TypeScript, Tailwind CSS, shadcn/ui" },
+      { when: "2026", title: "Engineer information system", text: "Led a team of three, from planning and choice of technology to building the screens. I wrote the requirements and made the ER diagram, business flow diagram, screen transitions, wireframes and detailed Figma design.", tech: "Next.js, TypeScript, Tailwind CSS, shadcn/ui" },
       { when: "2023 to 2024", title: "Attendance and staff system", text: "Rebuilt a jQuery system used across a group of companies in React. I worked on login, lists and charts.", tech: "React, Redux, TypeScript" },
       { when: "2022 to 2023", title: "Portal for engineers", text: "Learning material, security tests and guides for new staff, all in one place.", tech: "React, Bootstrap" },
     ],
@@ -77,8 +77,20 @@ export const en: Copy = {
     title: "Skills",
     note: "The year I started using each one at work.",
     since: (year) => `Since ${year}`,
-    otherTitle: "Also",
-    other: [["Data and forms", "Zustand, Redux, TanStack Query, React Hook Form, Zod"], ["Testing and quality", "Vitest, Testing Library, ESLint, GitHub Actions"], ["Planning and design", "Requirements, WBS, Figma, JIRA"], ["Certificates", "TOEIC 925, Microsoft Technology Associate (JavaScript, HTML/CSS, HTML5)"]],
+    other: [
+      ["Design documents", "Requirements, ER diagrams, business flow diagrams, screen transition diagrams, wireframes, detailed screen design in Figma"],
+      ["Testing and quality", "Vitest, Testing Library, Playwright, ESLint, GitHub Actions"],
+      ["Data and forms", "Zustand, Redux, TanStack Query, React Hook Form, Zod"],
+      ["Running projects", "WBS, schedules and progress tracking, JIRA, Confluence"],
+    ],
+    certsTitle: "Certificates",
+    certs: [
+      "TOEIC Listening & Reading, 925",
+      "Japanese-Language Proficiency Test (JLPT) N3",
+      "Microsoft Technology Associate: Introduction to Programming Using JavaScript",
+      "Microsoft Technology Associate: Introduction to Programming Using HTML and CSS",
+      "Microsoft Technology Associate: HTML5 Application Development Fundamentals",
+    ],
   },
   docs: {
     title: "CV and skill sheet",

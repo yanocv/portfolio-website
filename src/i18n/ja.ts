@@ -51,7 +51,7 @@ export const ja = {
     ],
     othersTitle: "社内システム",
     others: [
-      { when: "2026年", title: "エンジニア情報管理システム", text: "3名のチームのリーダーとして、計画、要件定義、Figmaでの画面設計、技術選定、画面の実装を担当。", tech: "Next.js、TypeScript、Tailwind CSS、shadcn/ui" },
+      { when: "2026年", title: "エンジニア情報管理システム", text: "3名のチームのリーダーとして、計画、技術選定、画面の実装を担当。要件定義書、ER図、業務フロー図、画面遷移図とワイヤーフレーム、Figmaでの詳細な画面設計も作成しました。", tech: "Next.js、TypeScript、Tailwind CSS、shadcn/ui" },
       { when: "2023年〜2024年", title: "勤怠・従業員管理システム", text: "グループ各社で使うjQueryのシステムを、Reactで作り直しました。ログイン、一覧、グラフの画面を担当。", tech: "React、Redux、TypeScript" },
       { when: "2022年〜2023年", title: "エンジニア向けポータル", text: "学習資料、セキュリティテスト、新入社員向けの案内を1か所にまとめました。", tech: "React、Bootstrap" },
     ],
@@ -76,8 +76,20 @@ export const ja = {
     title: "スキル",
     note: "業務で使い始めた年です。",
     since: (year: number) => `${year}年から`,
-    otherTitle: "そのほか",
-    other: [["データとフォーム", "Zustand、Redux、TanStack Query、React Hook Form、Zod"], ["テストと品質", "Vitest、Testing Library、ESLint、GitHub Actions"], ["設計と進行", "要件定義、WBS、Figma、JIRA"], ["資格", "TOEIC 925点、Microsoft Technology Associate（JavaScript、HTML／CSS、HTML5）"]],
+    other: [
+      ["設計書の作成", "要件定義書、ER図、業務フロー図、画面遷移図、ワイヤーフレーム、Figmaでの詳細な画面設計"],
+      ["テストと品質", "Vitest、Testing Library、Playwright、ESLint、GitHub Actions"],
+      ["データとフォーム", "Zustand、Redux、TanStack Query、React Hook Form、Zod"],
+      ["プロジェクトの進行", "WBS、スケジュールと進捗の管理、JIRA、Confluence"],
+    ],
+    certsTitle: "資格",
+    certs: [
+      "TOEIC Listening & Reading 925点",
+      "日本語能力試験（JLPT）N3",
+      "Microsoft Technology Associate：Introduction to Programming Using JavaScript",
+      "Microsoft Technology Associate：Introduction to Programming Using HTML and CSS",
+      "Microsoft Technology Associate：HTML5 Application Development Fundamentals",
+    ],
   },
   docs: {
     title: "職務経歴書とスキルシート",

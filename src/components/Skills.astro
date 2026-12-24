@@ -1,5 +1,5 @@
 ---
-import { FileSpreadsheet, FileText } from "lucide-react";
+import { Award, FileSpreadsheet, FileText } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn, link } from "@/lib/utils";
 import type { Copy } from "@/i18n/ja";
@@ -27,6 +27,10 @@ const start = (year: number) => ((year - 2022) / 4) * 100;
     <dl class="mt-14 grid gap-x-16 gap-y-6 md:grid-cols-2">
       {s.other.map(([k, v]) => <div><dt class="font-bold">{k}</dt><dd>{v}</dd></div>)}
     </dl>
+    <h3 class="h4 mt-14">{s.certsTitle}</h3>
+    <ul class="mt-5 border-b border-ink">
+      {s.certs.map((name) => <li class="flex gap-3 border-t border-ink py-3.5"><Award className="mt-0.5 size-5 shrink-0" />{name}</li>)}
+    </ul>
   </div>
 </section>
 <section id="documents" class="bg-mist py-14 md:py-20">
