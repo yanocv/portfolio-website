@@ -1,0 +1,24 @@
+---
+import { Dumbbell, Guitar, Trophy } from "lucide-react";
+import type { Copy } from "@/i18n/ja";
+interface Props { t: Copy }
+const { t } = Astro.props;
+// Same order as passions.items in src/i18n.
+const icons = [Trophy, Guitar, Dumbbell];
+---
+<section id="passions" class="pt-16 md:pt-28">
+  <div class="wrap">
+    <h2 class="h2">{t.passions.title}</h2>
+    <dl class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
+      {t.passions.items.map(([name, text], i) => {
+        const Icon = icons[i]!;
+        return (
+          <div class="border-t border-ink pt-5">
+            <dt class="h4 flex items-center gap-3"><Icon className="size-6 shrink-0" strokeWidth={1.75} />{name}</dt>
+            <dd class="mt-2">{text}</dd>
+          </div>
+        );
+      })}
+    </dl>
+  </div>
+</section>
