@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+import { ArrowUpRight, BookOpen, Check } from "lucide-react";
+import { siGithub } from "simple-icons";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import type { Copy } from "@/i18n/ja";
+import ja from "@/assets/kabucheck-ja.png";
+import jaPhone from "@/assets/kabucheck-ja-phone.png";
+import en from "@/assets/kabucheck-en.png";
+import enPhone from "@/assets/kabucheck-en-phone.png";
+import dungeon from "@/assets/dungeon-together.png";
+import moving from "@/assets/rogers-moving.png";
+import crossCat from "@/assets/cross-cat.png";
+// Same order as personal.works in src/i18n. An empty link shows "coming soon":
+// paste the Netlify address of Roger's Moving Service here once it is deployed.
+const works = [
+  { image: dungeon, href: "https://cpuabuse.github.io/dungeon-together/" },
+  { image: moving, href: "" },
+  { image: crossCat, href: "https://www.npmjs.com/package/cross-cat" },
+];
+interface Props { t: Copy }
+const { t } = Astro.props;
+const p = t.personal;
+const [pc, phone] = t.lang === "ja" ? [ja, jaPhone] : [en, enPhone];
+const link = "inline-flex min-h-11 items-center gap-2 font-bold decoration-2 underline-offset-4 hover:underline";
+---
+<section id="personal" class="bg-tone py-16 md:py-28">
+  <div class="wrap">
+    <h2 class="h2">{p.title}</h2>
+    <div class="relative mt-10 pr-[7%] pb-[9%] md:mt-14 md:pr-[9%] md:pb-[5%]">
+      <Image src={pc} alt={p.alt} widths={[640, 1374]} sizes="(min-width: 1200px) 1090px, 92vw" class="w-full border-[6px] border-white md:border-[14px]" />
+      <Image src={phone} alt={p.altPhone} widths={[240, 485]} sizes="280px" class="absolute right-0 bottom-0 w-[27%] border-[4px] border-ink md:w-[22%] md:border-[6px]" />
+    </div>
+    <div class="mt-10 grid gap-x-16 gap-y-6 md:mt-12 lg:grid-cols-2">
+      <div>
+        <h3 class="h3">{p.name}</h3>
+        <p class="mt-5">{p.text}</p>
+      </div>
+      <div>
+        <ul class="space-y-1.5 lg:mt-2">
+          {p.points.map((x) => <li class="flex gap-2.5"><Check className="mt-[4px] size-5 shrink-0" strokeWidth={3} />{x}</li>)}
+        </ul>
+        <p class="mt-4 text-[14px]">{p.tech}</p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <a class={cn(buttonVariants(), "hover:bg-white")} href="https://kabucheck-three.vercel.app" target="_blank" rel="noopener">{p.visit}<ArrowUpRight /></a>
+          <a href="https://github.com/yanocv/stock-verdict" target="_blank" rel="noopener" class={link}><svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d={siGithub.path} /></svg>{p.code}</a>
+          <a href={p.docsHref} target="_blank" rel="noopener" class={link}><BookOpen className="size-5" />{p.docs}</a>
+        </div>
+      </div>
+    </div>
+    <ul class="mt-16 grid gap-x-8 gap-y-12 md:mt-24 md:grid-cols-2 lg:grid-cols-3">
+      {p.works.map((w, i) => {
+        const { image, href } = works[i]!;
+        const Tag = href ? "a" : "div";
+        return (
+          <li>
+            <Tag {...(href ? { href, target: "_blank", rel: "noopener" } : {})} class="group block">
+              <Image src={image} alt="" widths={[480, 960]} sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 92vw" class="w-full border-[6px] border-white" />
+              <h3 class="h4 mt-4">{w.name}</h3>
+              <p class="mt-2">{w.text}</p>
+              <p class="mt-1.5 text-[14px]">{w.tech}</p>
+              <p class="mt-3 flex items-center gap-1.5 font-bold decoration-2 underline-offset-4 group-[a]:group-hover:underline">{href ? <>{w.link}<ArrowUpRight className="size-5" /></> : p.soon}</p>
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

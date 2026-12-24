@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #212121;
+  --color-tone: #e1e1e1;
+  --color-ash: #e4e4e4;
+  --color-mist: #f4f4f4;
+  --color-dim: #5c5c5c;
+  --font-sans: Arial, Helvetica, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic Medium", Meiryo, sans-serif;
+}
+/* shadcn/ui token names */
+@theme inline {
+  --color-background: #fff;
+  --color-foreground: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: #fff;
+  --color-muted: var(--color-mist);
+  --color-muted-foreground: var(--color-dim);
+  --color-accent: var(--color-tone);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: #b3122d;
+  --color-border: var(--color-ash);
+  --color-input: var(--color-ink);
+  --color-ring: var(--color-ink);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+  body {
+    @apply bg-white font-sans text-[16px] leading-[1.75] text-ink antialiased;
+    overflow-x: clip;
+  }
+  :lang(ja) {
+    line-break: strict;
+    word-break: auto-phrase;
+  }
+  :lang(en) body {
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-10 xl:px-0;
+  }
+  /* Type scale of the original site: phone, tablet, desktop. */
+  .h1 {
+    @apply text-[32px] leading-[1.15] font-bold uppercase md:text-[38px] lg:text-[46px];
+  }
+  .h2 {
+    @apply text-[28px] leading-[1.2] font-medium uppercase md:text-[32px] lg:text-[36px];
+  }
+  .h3 {
+    @apply text-[20px] leading-[1.35] font-bold md:text-[24px] lg:text-[30px];
+  }
+  .h4 {
+    @apply text-[20px] leading-[1.35] font-bold md:text-[22px] lg:text-[24px];
+  }
+  /* White on the left, grey on the right: the split of the hero, carried by the header too. */
+  .split {
+    background: linear-gradient(90deg, #fff 50%, var(--color-tone) 50%);
+  }
+  @media (max-width: 1023px) {
+    .split {
+      background: #fff;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
