@@ -10,8 +10,10 @@ const FIELDS = ["name", "email", "message"] as const;
 type Field = (typeof FIELDS)[number];
 const valid = (f: Field, v: string) => (f === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : v !== "");
 
-/** Handled by Netlify Forms: the form named "contact" is found at deploy time. */
-export default function ContactForm({ t, lang }: { t: Copy["contact"]; lang: string }) {
+/** API Gateway + Lambda that emails the message, the same service as the previous site. */
+const ENDPOINT = "https://ob23kgaqrj.execute-api.ap-northeast-1.amazonaws.com/prod/send-to-gmail-portfolio";
+
+export default function ContactForm({ t }: { t: Copy["contact"] }) {
   const [errors, setErrors] = useState<Field[]>([]);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
 
@@ -27,12 +29,16 @@ export default function ContactForm({ t, lang }: { t: Copy["contact"]; lang: str
     }
     setStatus("sending");
     try {
-      const res = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams([...data].map(([k, v]) => [k, String(v)])),
-      });
-      if (!res.ok) throw new Error(String(res.status));
+      // A filled-in hidden field means a bot: say it was sent, and send nothing.
+      if (!data.get("website")) {
+        const message = Object.fromEntries(FIELDS.map((f) => [f, String(data.get(f) ?? "").trim()]));
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { Accept: "application/json", "Content-Type": "application/json" },
+          body: JSON.stringify(message),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+      }
       form.reset();
       setStatus("sent");
     } catch {
@@ -55,9 +61,7 @@ export default function ContactForm({ t, lang }: { t: Copy["contact"]; lang: str
     );
 
   return (
-    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="website" onSubmit={submit} noValidate className="space-y-5">
-      <input type="hidden" name="form-name" value="contact" />
-      <input type="hidden" name="language" value={lang} />
+    <form name="contact" onSubmit={submit} noValidate className="space-y-5">
       <p className="hidden">
         <label>
           Website <input name="website" tabIndex={-1} autoComplete="off" />

@@ -3,7 +3,6 @@ dist
 .astro
 .DS_Store
 .env*.local
-.netlify
 # Left over from the previous Next.js site
 .next
 next-env.d.ts

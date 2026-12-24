@@ -5,9 +5,10 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  // Public URL, used for canonical, hreflang, share previews and the sitemap.
-  // Must match the Netlify site name.
-  site: "https://hayatoyano.netlify.app",
+  // Hosted on GitHub Pages at https://yanocv.github.io/portfolio-website/
+  site: "https://yanocv.github.io",
+  base: "/portfolio-website",
+  trailingSlash: "always",
   integrations: [react(), sitemap({ i18n: { defaultLocale: "ja", locales: { ja: "ja", en: "en" } } })],
   vite: { plugins: [tailwindcss()] },
   i18n: { defaultLocale: "ja", locales: ["ja", "en"], routing: { prefixDefaultLocale: false } },

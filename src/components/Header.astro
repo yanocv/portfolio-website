@@ -1,6 +1,7 @@
 ---
 import { Menu } from "lucide-react";
 import type { Copy } from "@/i18n/ja";
+import { link } from "@/lib/utils";
 import Logo from "./Logo.astro";
 interface Props { t: Copy }
 const { t } = Astro.props;
@@ -17,7 +18,7 @@ const langs = [["ja", "/", "日本語"], ["en", "/en/", "EN"]] as const;
     </nav>
     <nav aria-label={t.nav.language} class="flex text-[14px] font-semibold lg:ml-7">
       {langs.map(([code, href, label]) => (
-        <a href={href} lang={code} hreflang={code} data-lang={code} aria-current={code === t.lang ? "true" : undefined}
+        <a href={link(href)} lang={code} hreflang={code} data-lang={code} aria-current={code === t.lang ? "true" : undefined}
           class="grid h-9 place-items-center border border-ink px-2.5 lg:px-3 not-first:border-l-0 hover:bg-ink hover:text-white aria-[current]:bg-ink aria-[current]:text-white">{label}</a>
       ))}
     </nav>

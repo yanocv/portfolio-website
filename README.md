@@ -1,9 +1,9 @@
 # 矢野 勇人 / Hayato Yano, portfolio
 
-Astro, React, Tailwind CSS, shadcn/ui and Lucide. Japanese at `/`, English at `/en/`. Hosted on Netlify.
+Astro, React, Tailwind CSS, shadcn/ui and Lucide. Japanese at `/`, English at `/en/`. Hosted on GitHub Pages.
 
     npm install
-    npm run dev      # http://localhost:4321
+    npm run dev      # http://localhost:4321/portfolio-website/
     npm run build    # checks the types and both languages, then writes dist/
 
 | To change | Edit |
@@ -14,8 +14,8 @@ Astro, React, Tailwind CSS, shadcn/ui and Lucide. Japanese at `/`, English at `/
 | Photo, KabuCheck screenshots | `src/assets/` |
 | Colours and font | `src/styles/global.css` |
 
-## Netlify
+## Publishing
 
-1. Add new project, import this repository. Settings come from `netlify.toml`.
-2. Forms: turn on form detection, deploy again, then add an email notification for the form `contact`.
-3. Set the site name, and put the same address in `site` in `astro.config.mjs`.
+Pushing to `master` builds the site and publishes it to https://yanocv.github.io/portfolio-website/
+(`.github/workflows/deploy.yml`). The contact form sends to an AWS API Gateway address, set in
+`src/components/ContactForm.tsx`.
